@@ -36,6 +36,7 @@ Download the latest release for your platform from the [website](https://neuraln
 - **Windows (x64):** `NeuralNote_Installer_Windows_x64.exe` installs the Standalone app and VST3. It is not code signed,
   so Windows may warn you before running it for the first time.
 - **Linux:** prebuilt binaries are coming soon. In the meantime, you can [build from source](#build-from-source).
+- **Android (experimental, ARM64):** a standalone APK build is documented in [Android/README.md](Android/README.md).
 
 The transcription model is not included. Download it from within NeuralNote the first time you open it (see
 [Models and performance](#models-and-performance)).

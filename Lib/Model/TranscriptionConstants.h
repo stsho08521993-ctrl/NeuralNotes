@@ -24,7 +24,11 @@ static constexpr int MAX_MIDI_NOTE = 127;
 /** The three MuScriptor checkpoints. Nothing else can be loaded. */
 enum class ModelSize { Small, Medium, Large };
 
+#if defined(JUCE_ANDROID) && JUCE_ANDROID
+static constexpr ModelSize DEFAULT_MODEL_SIZE = ModelSize::Small;
+#else
 static constexpr ModelSize DEFAULT_MODEL_SIZE = ModelSize::Medium;
+#endif
 
 static constexpr std::array<ModelSize, 3> ALL_MODEL_SIZES = {ModelSize::Small, ModelSize::Medium, ModelSize::Large};
 

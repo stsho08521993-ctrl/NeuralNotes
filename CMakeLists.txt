@@ -12,8 +12,10 @@ enable_language(C)
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 set(CMAKE_POSITION_INDEPENDENT_CODE TRUE)
 
-#Minimum MacOS target, set globally. Matches muscriptor.cpp's floor.
-set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum OS X deployment version" FORCE)
+# Minimum macOS target. Matches muscriptor.cpp's floor.
+if (APPLE)
+  set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum OS X deployment version" FORCE)
+endif ()
 
 # One architecture per build (muscriptor.cpp refuses universal): CMAKE_OSX_ARCHITECTURES, or the
 # host's when empty.
@@ -141,6 +143,11 @@ juce_add_plugin("${BaseTargetName}"
         # Only acted on for Linux, the one platform JUCE_USE_CURL is set for below.
         NEEDS_CURL TRUE
         PRODUCT_NAME "NeuralNote")
+
+# JUCE's Android activity loads this library by name.
+if (ANDROID)
+  set_target_properties(${BaseTargetName}_Standalone PROPERTIES OUTPUT_NAME juce_jni)
+endif ()
 
 # juce_add_plugin builds AppIcon.icns / icon.ico from ICON_BIG, with one size in the .icns and
 # four in the .ico. Replace them with the full size sets in Assets/Logo.

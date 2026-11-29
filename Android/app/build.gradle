@@ -1,0 +1,54 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.draudio.neuralnote"
+    compileSdk 35
+    ndkVersion "28.1.13356709"
+
+    defaultConfig {
+        applicationId "com.draudio.neuralnote"
+        minSdk 29
+        targetSdk 35
+        versionCode 20200
+        versionName "2.2.0"
+
+        ndk {
+            abiFilters "arm64-v8a"
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_STL=c++_static",
+                    "-DNEURALNOTE_FETCH_SOUNDFONT=ON",
+                    "-DNEURALNOTE_ASIO=OFF",
+                    "-DNEURALNOTE_SYMBOLS=OFF",
+                    "-DLTO=OFF",
+                    "-DMUSCRIPTOR_VULKAN=OFF"
+                targets "NeuralNote_Standalone"
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file("../../CMakeLists.txt")
+            version "3.30.3"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.java.srcDirs += [
+            "../../ThirdParty/JUCE/modules/juce_core/native/javacore/init",
+            "../../ThirdParty/JUCE/modules/juce_core/native/javacore/app",
+            "../../ThirdParty/JUCE/modules/juce_gui_basics/native/javaopt/app",
+            "../../ThirdParty/JUCE/modules/juce_audio_devices/native/javaopt/app"
+        ]
+    }
+}

@@ -339,7 +339,11 @@ constexpr int editorHeight = 800;
 
 // How far the editor may be scaled. The upper end is an absolute ceiling; NnEditorConstrainer
 // lowers it further to whatever fits the display the window is on.
+#if JUCE_ANDROID
+constexpr double minEditorScale = 0.4;
+#else
 constexpr double minEditorScale = 0.5; //  640 x  400
+#endif
 constexpr double maxEditorScale = 2.0; // 2560 x 1600
 } // namespace nn::metrics
 

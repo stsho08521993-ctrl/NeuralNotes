@@ -17,6 +17,10 @@ on:
         description: macOS x64
         type: boolean
         default: true
+      android_arm64:
+        description: Android arm64 APK
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -79,3 +83,7 @@ jobs:
       MACOS_CERTIFICATES_PASSWORD: ${{ secrets.MACOS_CERTIFICATES_PASSWORD }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
       APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+
+  android-arm64:
+    if: inputs.android_arm64
+    uses: ./.github/workflows/build_android.yml

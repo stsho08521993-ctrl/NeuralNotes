@@ -13,6 +13,8 @@ CMakeScripts
 
 .idea
 .cache/
+.gradle/
+local.properties
 .claude
 .zed
 .clangd
@@ -32,6 +34,8 @@ xcschememanagement.plist
 *.cpb
 Makefile
 /Installers/Windows/Output/
+/Android/app/build/
+/Android/app/.cxx/
 
 # Fetched by Tools/fetch_soundfont.py, not committed
 /NeuralNote/Assets/SoundFont/
